@@ -1,15 +1,11 @@
 import {sqlize} from '../db.js'
-import {DataTypes} from 'sequelize'
+import { DataTypes } from '@sequelize/core';
     
 const Details = sqlize.define('Details',{
     id: {
         type: DataTypes.INTEGER,
         autoIncrement: true,  
         primaryKey: true,      
-      },
-    sr_no: {
-        type: DataTypes.STRING,
-        allowNull: false,   
       },
     project_name:{
         type: DataTypes.STRING,
@@ -24,7 +20,7 @@ const Details = sqlize.define('Details',{
         allowNull: false,
     },
     quantity:{
-        type: DataTypes.STRING,
+        type: DataTypes.INTEGER,
         allowNull: false,
     }
 })

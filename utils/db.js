@@ -4,11 +4,11 @@ import { PostgresDialect } from '@sequelize/postgres';
 
  const sqlize = new Sequelize({
     dialect: PostgresDialect,
-    database: 'carbonCreditLedger',
-    user: 'aumpathak',
+    database: process.env.DB_NAME,
+    user: process.env.DB_USER,
     password: '',
     host: 'localhost',
-    port: 5432,
+    port: process.env.DB_PORT,
     clientMinMessages: 'notice',
   });
  const connectDb = async () => {
@@ -22,7 +22,12 @@ import { PostgresDialect } from '@sequelize/postgres';
     }
 }
 
-export {sqlize, connectDb}
+async function init() {
+    await sqlize.sync({ force: false, alter: false });
+    console.log('All tables created successfully!');
+  }
+
+export {sqlize, connectDb,init}
 
 
 
